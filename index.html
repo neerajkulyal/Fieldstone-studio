@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldstone Studio — Websites for Small Businesses</title>
+<meta name="description" content="Fieldstone Studio designs and builds fast, honest websites for small businesses — from first sketch to launch day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  /* Color */
+  --ink: #1F3A34;          
+  --ink-soft: #2C4D45;     
+  --charcoal: #262622;     
+  --paper: #EFEEE6;        
+  --paper-light: #F8F7F2;  
+  --amber: #D98E3B;       
+  --amber-dark: #B9722A;   
+  --line: #D8D4C8;         
+  --white: #FFFFFF;
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, Segoe UI, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --max-width: 1140px;
+  --radius: 6px;
+  --gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; font-weight: 600; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+}
+
+/* Dashed "blueprint" divider — the site's recurring structural motif */
+.divider {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 3.5rem 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--ink);
+}
+.btn-primary:hover { background: var(--amber-dark); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--paper-light);
+  color: var(--paper-light);
+}
+.btn-outline:hover { background: var(--paper-light); color: var(--ink); }
+
+/* ---------- Navbar ---------- */
+.site-header {
+  background: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  color: var(--paper-light);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.brand span { color: var(--amber); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 24px;
+  position: relative;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--paper-light);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav-toggle span { top: 11px; }
+.nav-toggle span::before { top: -8px; }
+.nav-toggle span::after { top: 8px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-8px) rotate(-45deg); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  color: var(--paper-light);
+  opacity: 0.85;
+  position: relative;
+  padding-block: 0.25rem;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { opacity: 1; }
+.nav-links a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: var(--amber);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(180deg, var(--ink) 0%, var(--ink-soft) 100%);
+  color: var(--paper-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  padding-block: clamp(3rem, 8vw, 5rem) clamp(3.5rem, 10vw, 6rem);
+  padding-inline-end: clamp(0px, 14vw, 150px);
+  position: relative;
+  max-width: 720px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  max-width: 90%;
+  margin-bottom: 1.25rem;
+}
+
+.hero p.lede {
+  font-size: 1.15rem;
+  color: #D8DDD8;
+  max-width: 46ch;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Signature element: a rotated stamp badge, like a drafting-table approval mark */
+.stamp {
+  position: absolute;
+  top: clamp(1.25rem, 4vw, 2.5rem);
+  right: 0;
+  width: clamp(72px, 10vw, 108px);
+  height: clamp(72px, 10vw, 108px);
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-12deg);
+  font-family: var(--font-mono);
+  font-size: clamp(0.54rem, 1.4vw, 0.62rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  line-height: 1.4;
+}
+
+/* ---------- Sections ---------- */
+section { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+
+.section-head { max-width: 640px; margin-bottom: 2.75rem; }
+.section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 0.5rem; }
+.section-head p { color: #4A4A45; margin-top: 0.75rem; }
+
+/* ---------- Services / feature cards (CSS Grid) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--gap);
+}
+
+.card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  position: relative;
+}
+
+/* corner tick marks — echo the blueprint / measurement motif */
+.card::before, .card::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+  top: 8px; left: 8px;
+}
+.card::after {
+  left: auto; top: auto;
+  right: 8px; bottom: 8px;
+  border: none;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+}
+
+.card .icon {
+  width: 42px; height: 42px;
+  margin-bottom: 1.1rem;
+  color: var(--ink);
+}
+.card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.card p { color: #55554E; font-size: 0.94rem; }
+
+/* ---------- Process steps (About page — a real ordered sequence) ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+  counter-reset: step;
+}
+.step {
+  border-top: 3px solid var(--amber);
+  padding-top: 1rem;
+}
+.step .num {
+  font-family: var(--font-mono);
+  color: var(--amber-dark);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.step h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.step p { color: #55554E; font-size: 0.92rem; }
+
+/* ---------- Values / about content ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-grid p { margin-bottom: 1rem; color: #3B3B36; }
+.stat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1.5rem; align-content: start; }
+.stat { border-left: 3px solid var(--amber); padding-left: 1rem; }
+.stat .num { font-family: var(--font-display); font-size: 2rem; color: var(--ink); display: block; }
+.stat .label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6b6b63; }
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  background: var(--ink);
+  color: var(--paper-light);
+  text-align: center;
+}
+.cta-band h2 { color: var(--white); margin-bottom: 1rem; }
+.cta-band p { color: #C9CFC9; max-width: 50ch; margin: 0 auto 2rem; }
+
+/* ---------- Contact page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-info .item {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+.contact-info .icon {
+  width: 22px; height: 22px;
+  color: var(--amber-dark);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+.contact-info h3 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+.contact-info p, .contact-info a { color: #4A4A45; font-size: 0.93rem; }
+.contact-info a:hover { color: var(--amber-dark); }
+
+form.contact-form {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.form-field { margin-bottom: 1.4rem; }
+.form-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.form-field .required { color: var(--amber-dark); }
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  transition: border-color 0.15s ease;
+}
+.form-field input:focus,
+.form-field textarea:focus { border-color: var(--amber); }
+
+.form-field textarea { min-height: 130px; resize: vertical; }
+
+.form-note {
+  font-size: 0.8rem;
+  color: #7a7a72;
+  margin-top: 1rem;
+}
+
+/* Inline error state, toggled by JS */
+.form-field.error input,
+.form-field.error textarea { border-color: #B94A3D; }
+.form-field .error-msg {
+  display: none;
+  color: #B94A3D;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+.form-field.error .error-msg { display: block; }
+
+.form-success {
+  display: none;
+  background: #E4EFE0;
+  border: 1px solid #A9C9A0;
+  color: #2C4D2A;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+.form-success.visible { display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: #A9B4AE;
+  padding-block: 2.5rem;
+  margin-top: 4rem;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-inner .brand { font-size: 1.1rem; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a:hover { color: var(--amber); }
+.footer-copy { font-size: 0.8rem; }
+
+/* ---------- Page routing (single-file only) ---------- */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ==========================================================================
+   Responsive breakpoints — mobile-first overrides
+   ========================================================================== */
+
+/* .card-grid, .steps, and .stat-list reflow on their own via CSS Grid
+   auto-fit; .stamp, headings, spacing, and gaps scale on their own via
+   clamp(). The breakpoints below only handle structural changes that
+   fluid sizing can't: stacking two-column layouts, and swapping the
+   navbar for a mobile menu. */
+
+@media (max-width: 900px) {
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .steps { row-gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: var(--ink);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .nav-links.open { max-height: 320px; }
+  .nav-links a {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-links a[aria-current="page"]::after { display: none; }
+  .nav-links a[aria-current="page"] { color: var(--amber); }
+
+  .hero-inner { padding-inline-end: 0; }
+  .hero h1 { max-width: 100%; }
+  .stamp { position: static; transform: rotate(-6deg); margin-bottom: 1.75rem; }
+  .hero-actions .btn { width: 100%; justify-content: center; min-height: 44px; }
+
+  .card, form.contact-form { padding: 1.4rem; }
+
+  .contact-info .item { gap: 0.75rem; }
+
+  .footer-inner { flex-direction: column; align-items: flex-start; text-align: left; }
+  .footer-links { flex-wrap: wrap; gap: 1rem; }
+}
+
+@media (max-width: 380px) {
+  .btn { padding: 0.75rem 1.2rem; font-size: 0.9rem; }
+  .card, form.contact-form { padding: 1.1rem; }
+  .eyebrow { font-size: 0.68rem; }
+}
+
+/* Larger touch targets whenever there's no fine pointer (touchscreens),
+   regardless of screen size — covers tablets in both orientations. */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .nav-links a, .footer-links a, .contact-form button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand" data-link>Fieldstone<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+      </button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home" data-link data-page="home">Home</a>
+        <a href="#about" data-link data-page="about">About</a>
+        <a href="#contact" data-link data-page="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <div class="page" id="page-home">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="stamp">Est.<br>Studio<br>2019</div>
+          <p class="eyebrow">Web design &amp; development studio</p>
+          <h1>Websites businesses actually deserve.</h1>
+          <p class="lede">We design and build websites for small businesses that need to look credible, load fast, and turn visitors into customers — no bloat, no jargon.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" data-link>Start a project</a>
+            <a href="#about" class="btn btn-outline" data-link>How we work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="services">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">What we do</p>
+            <h2>Four services, one focus: sites that work.</h2>
+            <p>Every engagement is scoped tight and shipped fast — we'd rather do four things well than ten things adequately.</p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v5"/>
+              </svg>
+              <h3>Web Design</h3>
+              <p>Custom layouts built around your content and customers, not a template someone else already used.</p>
+            </article>
+
+            <article class="card">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/>
+              </svg>
+              <h3>Branding</h3>
+              <p>Logo, color, and type systems that hold up on a business card and a billboard alike.</p>
+            </article>
+
+            <article class="card">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M8 9l-4 4 4 4M16 9l4 4-4 4M13 5l-2 14"/>
+              </svg>
+              <h3>Development</h3>
+              <p>Hand-built, responsive front ends that load quickly on any device and any connection.</p>
+            </article>
+
+            <article class="card">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>
+              </svg>
+              <h3>Care &amp; Support</h3>
+              <p>Ongoing updates and small fixes after launch, so the site keeps working while you run the business.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider container">
+
+      <section class="cta-band">
+        <div class="container">
+          <h2>Have a project in mind?</h2>
+          <p>Tell us a bit about your business and what you need — we usually reply within a day.</p>
+          <a href="#contact" class="btn btn-primary" data-link>Get in touch</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <div class="page" id="page-about">
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow">About the studio</p>
+          <h1>A small studio, on purpose.</h1>
+          <p class="lede">Fieldstone Studio is two people and a small network of trusted freelancers — no account managers, no hand-offs. The person who designs your site is the person who answers your email.</p>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">Our story</p>
+            <h2 style="margin-top:0.5rem; margin-bottom:1.25rem;">Started at a kitchen table in 2019.</h2>
+            <p>Fieldstone began when its founder got tired of watching good small businesses get quoted five figures for websites that didn't need to cost that much. We build the same quality of work larger agencies do, with less overhead and far less waiting.</p>
+            <p>Since then we've worked with bakeries, contractors, therapists, and a handful of other studios like ours — businesses that needed a site that looked credible, loaded fast, and didn't require a developer on retainer to update.</p>
+            <p>We keep our client list small on purpose. It's the only way to give every project real attention from start to finish.</p>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat">
+              <span class="num">40+</span>
+              <span class="label">Sites shipped</span>
+            </div>
+            <div class="stat">
+              <span class="num">6 yrs</span>
+              <span class="label">In business</span>
+            </div>
+            <div class="stat">
+              <span class="num">2 wks</span>
+              <span class="label">Average turnaround</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider container">
+
+      <section class="process">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How we work</p>
+            <h2>Four steps, start to launch.</h2>
+            <p>The same process every time, so you always know what's next.</p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <span class="num">01</span>
+              <h3>Discover</h3>
+              <p>A short call to understand your business, your customers, and what the site needs to do.</p>
+            </div>
+            <div class="step">
+              <span class="num">02</span>
+              <h3>Design</h3>
+              <p>Layout and content take shape around your goals, with a round of revisions built in.</p>
+            </div>
+            <div class="step">
+              <span class="num">03</span>
+              <h3>Build</h3>
+              <p>We hand-code the site so it's fast, responsive, and easy to maintain afterward.</p>
+            </div>
+            <div class="step">
+              <span class="num">04</span>
+              <h3>Launch</h3>
+              <p>We go live together, then check back in a week later to catch anything worth adjusting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <h2>Sound like a fit?</h2>
+          <p>We'd like to hear about what you're building.</p>
+          <a href="#contact" class="btn btn-primary" data-link>Say hello</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <div class="page" id="page-contact">
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow">Get in touch</p>
+          <h1>Tell us about your project.</h1>
+          <p class="lede">Fill in the form and we'll get back to you within a day — or reach out directly using the details alongside it.</p>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="container contact-grid">
+
+          <div class="contact-info">
+            <div class="item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/>
+              </svg>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:hello@fieldstonestudio.com">hello@fieldstonestudio.com</a>
+              </div>
+            </div>
+
+            <div class="item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.1z"/>
+              </svg>
+              <div>
+                <h3>Phone</h3>
+                <a href="tel:+15551234567">+1 (555) 123-4567</a>
+              </div>
+            </div>
+
+            <div class="item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <div>
+                <h3>Studio</h3>
+                <p>412 Miller Ave, Suite 3<br>Portland, OR</p>
+              </div>
+            </div>
+
+            <div class="item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>
+              </svg>
+              <div>
+                <h3>Hours</h3>
+                <p>Mon–Fri, 9am–5pm PT</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" name="contactForm" onsubmit="return validateForm()" novalidate>
+            <div class="form-success" id="formSuccess" role="status">
+              Thanks — your message has been sent. We'll be in touch soon.
+            </div>
+
+            <div class="form-field">
+              <label for="name">Name <span class="required">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Enter your name">
+              <p class="error-msg">Please enter your name.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="Enter your email">
+              <p class="error-msg">Please enter a valid email address.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about your project"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p class="form-note">Fields marked <span class="required">*</span> are required. We'll never share your details.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand">Fieldstone<span>.</span></span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#home" data-link data-page="home">Home</a>
+        <a href="#about" data-link data-page="about">About</a>
+        <a href="#contact" data-link data-page="contact">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Fieldstone Studio.</p>
+    </div>
+  </footer>
+
+<script>
+/* ==========================================================================
+   Fieldstone Studio — Single-file JavaScript
+   1) Hash-based page routing (Home / About / Contact live in one file)
+   2) Responsive nav toggle (hamburger menu on mobile)
+   3) Contact form validation
+   ========================================================================== */
+
+var PAGES = ['home', 'about', 'contact'];
+
+function showPage(name) {
+  if (PAGES.indexOf(name) === -1) name = 'home';
+
+  PAGES.forEach(function (p) {
+    var section = document.getElementById('page-' + p);
+    if (section) section.classList.toggle('active', p === name);
+  });
+
+  document.querySelectorAll('.nav-links a[data-page], .footer-links a[data-page]').forEach(function (link) {
+    if (link.getAttribute('data-page') === name) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function routeFromHash() {
+  var hash = window.location.hash.replace('#', '') || 'home';
+  showPage(hash);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  /* ---------- Page routing ---------- */
+  routeFromHash();
+  window.addEventListener('hashchange', routeFromHash);
+
+  /* ---------- Mobile nav toggle ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.querySelector('.nav-links');
+
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      var isOpen = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close the menu after a link is tapped (mobile)
+    links.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+});
+
+/* ---------- Contact form validation ----------
+   Required by the brief: block submission and alert() if Name or Email
+   is empty. Inline error states are added on top for a clearer, more
+   accessible experience without changing that core behaviour. */
+function validateForm() {
+  var form = document.forms['contactForm'];
+  var nameField = form['name'];
+  var emailField = form['email'];
+
+  var name = nameField.value.trim();
+  var email = emailField.value.trim();
+
+  var nameGroup = nameField.closest('.form-field');
+  var emailGroup = emailField.closest('.form-field');
+
+  nameGroup.classList.remove('error');
+  emailGroup.classList.remove('error');
+
+  var missing = [];
+  if (name === '') {
+    missing.push('Name');
+    nameGroup.classList.add('error');
+  }
+  if (email === '') {
+    missing.push('Email');
+    emailGroup.classList.add('error');
+  }
+
+  if (missing.length > 0) {
+    alert('Please fill in the following field(s): ' + missing.join(' and ') + '.');
+    return false;
+  }
+
+  // Simple email format sanity check (kept separate from the
+  // required-field rule above, since the brief only requires
+  // "not empty" for submission to be blocked).
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    emailGroup.classList.add('error');
+    alert('Please enter a valid email address.');
+    return false;
+  }
+
+  // All good — show an on-page confirmation instead of actually
+  // submitting, since there is no backend for this static task.
+  var successBox = document.getElementById('formSuccess');
+  if (successBox) {
+    successBox.classList.add('visible');
+    successBox.setAttribute('tabindex', '-1');
+    successBox.focus();
+  }
+  form.reset();
+  return false;
+}
+</script>
+</body>
+</html>
